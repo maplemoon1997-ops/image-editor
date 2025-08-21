@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>客製化圖片編輯器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>客製化圖片編輯器</h1>
+    <div class="main-container">
+        <div class="toolbox">
+            <h3>工具箱</h3>
+            <div class="section">
+                <p>編輯</p>
+                <div class="history-controls">
+                    <button id="undo-btn">上一步</button>
+                    <button id="redo-btn">下一步</button>
+                </div>
+            </div>
+            <div class="section">
+                <p>1. 選擇背景圖</p>
+                <div id="tab-buttons" class="tab-container"></div>
+                <div id="preset-galleries" class="galleries-container"></div>
+                <label for="bg-uploader" class="upload-label">或自行上傳</label>
+                <input type="file" id="bg-uploader" accept="image/*" class="hidden">
+            </div>
+            <div class="section">
+                <p>2. 新增圖塊</p>
+                <button id="add-table-btn">新增訂單欄位</button>
+                <button id="add-text">新增基本文字</button>
+            </div>
+            <div id="controls-panel" class="section controls-panel hidden">
+                <h3>屬性編輯器</h3>
+                <div id="common-controls">
+                    <label for="color-picker">顏色:</label>
+                    <input type="color" id="color-picker">
+                </div>
+                <div id="text-controls" class="hidden">
+                    <label for="font-size">字體大小:</label>
+                    <input type="number" id="font-size" value="40" min="1">
+                </div>
+                <div id="alignment-controls" class="hidden">
+                    <p class="control-label">對齊工具</p>
+                    <div class="align-buttons">
+                        <button class="align-btn" id="align-left" title="靠左對齊">L</button>
+                        <button class="align-btn" id="align-center-h" title="水平置中">C</button>
+                        <button class="align-btn" id="align-right" title="靠右對齊">R</button>
+                        <button class="align-btn" id="align-top" title="靠上對齊">T</button>
+                        <button class="align-btn" id="align-center-v" title="垂直置中">M</button>
+                        <button class="align-btn" id="align-bottom" title="靠下對齊">B</button>
+                    </div>
+                </div>
+                <button id="delete-btn">刪除選取物件</button>
+            </div>
+            <div class="section">
+                <p>3. 匯出作品</p>
+                <button id="export-png">匯出 PNG</button>
+                <button id="export-pdf">匯出 PDF</button>
+            </div>
+        </div>
+        <div class="canvas-container">
+            <canvas id="editor-canvas"></canvas>
+            <div class="zoom-controls">
+                <button id="zoom-in-btn">+</button>
+                <button id="zoom-out-btn">-</button>
+                <button id="zoom-reset-btn">重設</button>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="image-block-uploader" accept="image/*" class="hidden">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
