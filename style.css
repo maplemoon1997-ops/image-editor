@@ -1,0 +1,162 @@
+/* ---【最終修正】--- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f0f2f5; 
+    color: #333;
+    margin: 0;
+    padding: 0;
+    /* 新增：確保佈局在高度上也能正常運作 */
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* 佔滿整個視窗高度 */
+}
+
+h1 {
+    text-align: center;
+    color: #1a1a1a;
+    padding: 20px 0;
+    margin: 0;
+    flex-shrink: 0; /* 防止標題被壓縮 */
+}
+
+.main-container {
+    display: flex;
+    /* gap: 20px; */ /* <--【移除】造成白邊的間隙 */
+    padding: 0 20px 20px 20px; /* 只保留左、右、下的內邊距 */
+    flex-grow: 1; /* 讓主容器填滿剩餘的垂直空間 */
+    overflow: hidden; /* 隱藏可能出現的滾動條 */
+}
+
+.toolbox {
+    width: 280px;
+    flex-shrink: 0;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-right: 20px; /* 用外邊距取代 gap */
+}
+
+.canvas-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    /* 新增：讓畫布垂直方向也能對齊 */
+    align-items: flex-start;
+    padding-bottom: 20px; /* 給底部一點空間 */
+    overflow: auto; /* 【關鍵】如果畫布太大，只讓這個區域滾動 */
+}
+
+#editor-canvas {
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* --- (以下樣式保持不變) --- */
+
+button, .upload-label {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+button:hover, .upload-label:hover {
+    background-color: #0056b3;
+}
+
+.upload-label {
+    background-color: #6c757d;
+}
+.upload-label:hover {
+    background-color: #5a6268;
+}
+
+input[type="color"], input[type="number"] {
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+label {
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.controls-panel label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#delete-btn {
+    background-color: #dc3545;
+    margin-top: 15px;
+}
+#delete-btn:hover {
+    background-color: #c82333;
+}
+
+.tab-container {
+    display: flex;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.tab-button {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 14px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button.active {
+    font-weight: bold;
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+}
+
+.galleries-container {
+    margin-bottom: 15px;
+}
+
+.gallery-content {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.gallery-content.active {
+    display: grid;
+}
+
+.preset-thumb {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.preset-thumb:hover, .preset-thumb.selected {
+    border-color: #007bff;
+}
+
+.toolbox h3, .toolbox p {
+    color: #333;
+}
